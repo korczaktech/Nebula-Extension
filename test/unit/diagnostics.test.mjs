@@ -21,5 +21,5 @@ test('execução chama o CLI instalado sem incorporar binários', () => {
   const execution = readFileSync(new URL('../../src/commands/execution.ts', import.meta.url), 'utf8');
   assert.match(execution, /nebula run /);
   assert.match(execution, /createTerminal/);
-  assert.doesNotMatch(execution, /bin\\//);
+  assert.equal(execution.includes('bin/'), false);
 });
