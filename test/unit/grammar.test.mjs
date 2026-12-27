@@ -27,7 +27,7 @@ test('as expressões TextMate são válidas e não vazias', () => {
 });
 
 test('palavras reservadas da Fase 1 e Fase 2 estão cobertas', () => {
-  const source = ['keywords','modifiers','declarations'].flatMap(section => grammar.repository[section].patterns.map(pattern => pattern.match)).join('|');
+  const source = ['control','modifiers','declarations'].flatMap(section => grammar.repository[section].patterns.map(pattern => pattern.match)).join('|');
   const words = [
     'variavel','var','constante','const','global','publico','pub','privado','priv',
     'modulo','importar','estrutura','interface','implementar','novo','proprio','uniao',

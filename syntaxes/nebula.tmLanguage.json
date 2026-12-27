@@ -17,13 +17,13 @@
       "include": "#declarations"
     },
     {
+      "include": "#builtins"
+    },
+    {
+      "include": "#control"
+    },
+    {
       "include": "#modifiers"
-    },
-    {
-      "include": "#builtins"
-    },
-    {
-      "include": "#builtins"
     },
     {
       "include": "#types"
