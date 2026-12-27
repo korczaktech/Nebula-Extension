@@ -33,10 +33,14 @@ jobs:
         run: npm run compile
       - name: Empacotar VSIX
         run: npm run package:ci
-      - name: Publicar artefato
+      - name: Empacotar VSIX para Open VSX
+        run: npm run package:openvsx
+      - name: Publicar artefatos
         uses: actions/upload-artifact@v4
         with:
-          name: nebula-extension-vsix
-          path: nbx-language.vsix
+          name: nebula-extension-packages
+          path: |
+            nbx-language.vsix
+            nbx-language-openvsx.vsix
           if-no-files-found: error
           retention-days: 14

@@ -127,7 +127,8 @@
     "test": "node --test test/unit/*.test.mjs",
     "vscode:prepublish": "npm run compile",
     "package": "vsce package",
-    "package:ci": "vsce package --out nbx-language.vsix"
+    "package:ci": "vsce package --out nbx-language.vsix",
+    "package:openvsx": "node scripts/package-openvsx.mjs"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",

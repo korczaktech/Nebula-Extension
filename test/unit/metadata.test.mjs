@@ -41,3 +41,10 @@ test('ícones associados à linguagem existem', async () => {
     await assert.doesNotReject(readFile(path.join(root, iconPath)));
   }
 });
+
+
+test('publisher do VS Code permanece separado do publisher Open VSX', async () => {
+  const manifest = await readJson('package.json');
+  assert.equal(manifest.publisher, 'KorczakTechnologiesBR');
+  assert.equal(manifest.scripts['package:openvsx'], 'node scripts/package-openvsx.mjs');
+});
