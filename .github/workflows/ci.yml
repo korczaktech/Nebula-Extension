@@ -8,8 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: nebula-extension-ci-${{ github.ref }}
@@ -17,70 +16,28 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Instalar Rust
-        uses: dtolnay/rust-toolchain@1.85.0
-      - name: Obter fonte oficial do compilador
-        uses: actions/checkout@v4
-        with:
-          repository: korczaktech/Nebula
-          ref: main
-          path: .nebula-source
-      - name: Testar Parser e servidor LSP oficiais
-        run: cargo test --locked --manifest-path .nebula-source/Cargo.toml -p nebula-sintaxe -p nebula-lsp
-      - name: Compilar e incorporar CLI nativo
-        run: npm run build:native
-      - name: Validar atalho do CLI
-        run: node scripts/test-cli-wrapper.mjs bin/linux-x64/nebula
-      - name: Testar runtime interativo incorporado
-        run: node scripts/test-runtime.mjs bin/linux-x64/nebula
-      - name: Testar protocolo DAP real
-        run: npm run test:debugger -- bin/linux-x64/nebula
-      - name: Testar protocolo real do servidor incorporado
-        env:
-          NEBULA_LSP_PATH: bin/linux-x64/nebula-lsp
-        run: npm run test:lsp
-      - name: Instalar dependências da extensão
+          cache: npm
+      - name: Instalar dependências
         run: npm install --no-audit --no-fund
-      - name: Testes unitários
-        run: npm test
       - name: Verificar tipos
         run: npm run check-types
+      - name: Testes unitários
+        run: npm test
       - name: Compilar extensão
         run: npm run compile
-      - name: Verificar artefatos
-        run: npm run check-output
-      - name: Testes de integração no VS Code
-        run: xvfb-run -a npm run test:integration
-      - name: Empacotar e validar VSIX
+      - name: Empacotar VSIX
         run: npm run package:ci
-      - name: Incrementar versão patch da extensão
-        if: github.event_name != 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          npm version patch --no-git-tag-version
-          VERSION="$(node -p "require('./package.json').version")"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json
-          git commit -m "chore: bump extension version to ${VERSION} [skip ci]"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-      - name: Empacotar VSIX com a nova versão
-        run: npm run package:ci
-      - name: Publicar no Visual Studio Marketplace
-        if: github.event_name != 'pull_request'
-        run: npx @vscode/vsce publish --packagePath nbx-language.vsix --oidc
-      - name: Publicar artefato VSIX
+      - name: Publicar artefato
         uses: actions/upload-artifact@v4
         with:
-          name: nbx-language-vsix
+          name: nebula-extension-vsix
           path: nbx-language.vsix
           if-no-files-found: error
           retention-days: 14

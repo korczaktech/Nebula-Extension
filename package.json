@@ -1,8 +1,8 @@
 {
   "name": "nbx-language",
   "displayName": "Suporte à Linguagem Nebula",
-  "description": "Suporte oficial à linguagem Nebula no Visual Studio Code.",
-  "version": "0.0.14",
+  "description": "Syntax highlighting, autocomplete, snippets, diagnósticos e execução para arquivos Nebula (.nbx).",
+  "version": "0.1.0",
   "publisher": "KorczakTechnologiesBR",
   "author": "Korczak Technologies",
   "license": "SEE LICENSE IN LICENSE",
@@ -28,8 +28,7 @@
     "language-support"
   ],
   "activationEvents": [
-    "onLanguage:nebula",
-    "onDebugResolve:nebula"
+    "onLanguage:nebula"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -88,71 +87,10 @@
         "editor.suggest.snippetsPreventQuickSuggestions": false
       }
     },
-    "configuration": {
-      "title": "Nebula",
-      "properties": {
-        "nebula.languageServer.enabled": {
-          "type": "boolean",
-          "default": true,
-          "description": "Ativa o servidor LSP local da Nebula (padrão: ativado)."
-        },
-        "nebula.languageServer.serverPath": {
-          "type": "string",
-          "default": "",
-          "description": "Caminho opcional para substituir o servidor LSP incorporado na extensão."
-        },
-        "nebula.languageServer.args": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "default": [],
-          "description": "Argumentos adicionais passados ao executável do servidor LSP."
-        },
-        "nebula.languageServer.trace": {
-          "type": "string",
-          "enum": [
-            "off",
-            "messages",
-            "verbose"
-          ],
-          "default": "off",
-          "description": "Nível de rastreamento da comunicação LSP."
-        }
-      }
-    },
     "commands": [
       {
         "command": "nebula.run",
-        "title": "Nebula: Executar arquivo atual (runtime)"
-      },
-      {
-        "command": "nebula.compile",
-        "title": "Nebula: Compilar arquivo atual"
-      },
-      {
-        "command": "nebula.interpret",
-        "title": "Nebula: Interpretar arquivo atual"
-      },
-      {
-        "command": "nebula.stopExecution",
-        "title": "Nebula: Interromper execução"
-      },
-      {
-        "command": "nebula.restartLanguageServer",
-        "title": "Nebula: Reiniciar Language Server"
-      },
-      {
-        "command": "nebula.languageServerStatus",
-        "title": "Nebula: Estado do Language Server"
-      },
-      {
-        "command": "nebula.installLanguageServer",
-        "title": "Nebula: Verificar servidor LSP incorporado"
-      },
-      {
-        "command": "nebula.runNative",
-        "title": "Nebula: Executar nativamente (experimental)"
+        "title": "Nebula: Executar arquivo atual"
       }
     ],
     "themes": [
@@ -180,44 +118,7 @@
           "group": "navigation"
         }
       ]
-    },
-    "debuggers": [
-      {
-        "type": "nebula",
-        "label": "Nebula",
-        "languages": [
-          "nebula"
-        ],
-        "configurationAttributes": {
-          "launch": {
-            "required": [
-              "program"
-            ],
-            "properties": {
-              "program": {
-                "type": "string",
-                "description": "Caminho do arquivo .nbx a depurar.",
-                "default": "${file}"
-              },
-              "stopOnEntry": {
-                "type": "boolean",
-                "description": "Pausar antes da primeira instrução.",
-                "default": true
-              }
-            }
-          }
-        },
-        "initialConfigurations": [
-          {
-            "type": "nebula",
-            "request": "launch",
-            "name": "Depurar arquivo Nebula",
-            "program": "${file}",
-            "stopOnEntry": true
-          }
-        ]
-      }
-    ]
+    }
   },
   "scripts": {
     "compile": "tsc -p ./",
@@ -226,13 +127,7 @@
     "test": "node --test test/unit/*.test.mjs",
     "vscode:prepublish": "npm run compile",
     "package": "vsce package",
-    "check-output": "node -e \"const fs=require('node:fs'); for (const file of ['out/extension.js','out/compiler/native.js','out/commands/execution.js','out/debug/adapter.js','out/providers/completion/provider.js','out/providers/completion/engine.js','out/providers/intelligence/provider.js','out/providers/intelligence/engine.js','out/lsp/client/client.js','out/lsp/client/installer.js','out/lsp/client/configuration.js','out/lsp/client/state.js','out/lsp/protocol/capabilities.js']) fs.accessSync(file); console.log('Artefatos da extensão e LSP presentes.');\"",
-    "compile-tests": "tsc -p tsconfig.test.json",
-    "test:integration": "npm run compile-tests && node out-test/test/runTest.js",
-    "package:ci": "vsce package --target linux-x64 --out nbx-language.vsix && node scripts/verify-vsix.mjs nbx-language.vsix",
-    "test:lsp": "node scripts/test-lsp.mjs",
-    "build:native": "bash scripts/build-native.sh",
-    "test:debugger": "node scripts/test-debugger.mjs"
+    "package:ci": "vsce package --out nbx-language.vsix"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
@@ -240,12 +135,6 @@
     "@vscode/vsce": "^4.0.2",
     "typescript": "^5.3.3",
     "vscode-oniguruma": "2.0.1",
-    "vscode-textmate": "9.2.0",
-    "@types/mocha": "^10.0.10",
-    "@vscode/test-electron": "^2.5.2",
-    "mocha": "^10.8.2"
-  },
-  "dependencies": {
-    "vscode-languageclient": "^9.0.1"
+    "vscode-textmate": "9.2.0"
   }
 }
