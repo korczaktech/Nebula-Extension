@@ -30,36 +30,48 @@ function scopesAt(line, fragment) {
   return token.scopes;
 }
 
-test('declarações, nomes, tipos e constantes usam escopos distintos', () => {
-  const line = 'variavel nome: texto = sim';
+test('declarações, nomes, tipos e literais usam escopos distintos', () => {
+  const line = 'variavel nome: i32 = verdadeiro';
   assert.ok(scopesAt(line, 'variavel').includes('storage.type.variable.nebula'));
   assert.ok(scopesAt(line, 'nome').includes('variable.other.declaration.nebula'));
-  assert.ok(scopesAt(line, 'texto').includes('storage.type.primitive.nebula'));
-  assert.ok(scopesAt(line, 'sim').includes('constant.language.boolean.nebula'));
+  assert.ok(scopesAt(line, 'i32').includes('storage.type.primitive.nebula'));
+  assert.ok(scopesAt(line, 'verdadeiro').includes('constant.language.boolean.nebula'));
 });
 
-test('palavras de fluxo da sintaxe atual são reconhecidas', () => {
-  for (const word of ['se','sendo','senao','para','enquanto','escolha','caso','padrao','pare','prossiga','passar','retorne','tente','erro','sempre','aguarda','critico','privilegio']) {
-    assert.ok(scopesAt(`${word} condicao`, word).includes('keyword.control.nebula') || scopesAt(`${word} condicao`, word).includes('storage.modifier.nebula'), `Palavra não colorida: ${word}`);
+test('palavras de controle, ownership e baixo nível são reconhecidas', () => {
+  for (const word of ['se','senao','para','enquanto','combinar','caso','padrao','parar','continuar','retornar','tentar','capturar','lancar','bloco_baixo_nivel','sem_runtime']) {
+    const scopes = scopesAt(`${word} valor`, word);
+    assert.ok(scopes.some(scope => scope.startsWith('keyword.') || scope.startsWith('storage.modifier.')), `Palavra não colorida: ${word}`);
   }
   assert.ok(!scopesAt('fim = 1', 'fim').includes('keyword.control.nebula'), 'fim deve ser identificador comum');
+  assert.ok(!scopesAt('quando = 1', 'quando').includes('keyword.control.nebula'), 'quando deve ser identificador comum');
 });
 
-test('nomes de função e builtins são diferenciados', () => {
+test('funções, classes, estruturas, interfaces e enumerações são reconhecidas', () => {
   assert.ok(scopesAt('funcao principal() -> vazio: {', 'principal').includes('entity.name.function.nebula'));
+  assert.ok(scopesAt('classe Pessoa: {', 'Pessoa').includes('entity.name.type.class.nebula'));
+  assert.ok(scopesAt('estrutura Cabecalho: {', 'Cabecalho').includes('entity.name.type.structure.nebula'));
+  assert.ok(scopesAt('interface Leitor: {', 'Leitor').includes('entity.name.type.interface.nebula'));
+  assert.ok(scopesAt('sin Estado: {', 'Estado').includes('entity.name.type.enum.nebula'));
+});
+
+test('funções nativas e módulos são diferenciados', () => {
   assert.ok(scopesAt('exibir("Olá")', 'exibir').includes('support.function.builtin.nebula'));
-  assert.ok(scopesAt('hardware.detectar()', 'hardware').includes('support.module.nebula'));
+  assert.ok(scopesAt('memoria.alocar()', 'memoria').includes('support.module.nebula'));
 });
 
-test('argumentos nomeados, parâmetros, campos e operadores são reconhecidos', () => {
-  assert.ok(scopesAt('funcao soma(valor: inteiro): {', 'valor').includes('variable.other.declaration.nebula') || scopesAt('funcao soma(valor: inteiro): {', 'valor').includes('variable.parameter.nebula'));
-  assert.ok(scopesAt('criar(nome = "Ana")', 'nome').some(scope => scope.includes('variable.parameter.argument.nebula')));
-  assert.ok(scopesAt('objeto.campo', 'campo').includes('variable.other.member.nebula'));
-  assert.ok(scopesAt('x =+ 1', '=+').includes('keyword.operator.assignment.nebula'));
-  assert.ok(scopesAt('x -> x ** 2', '->').includes('keyword.operator.lambda.nebula'));
+test('campos, argumentos nomeados, operadores e pontuação são reconhecidos', () => {
+  assert.ok(scopesAt('pessoa.nome', 'nome').includes('variable.other.member.nebula'));
+  assert.ok(scopesAt('Pessoa(nome = "Ana")', 'nome').includes('variable.parameter.argument.nebula'));
+  assert.ok(scopesAt('x = 1', '=').includes('keyword.operator.assignment.nebula'));
+  assert.ok(scopesAt('a << 2', '<<').includes('keyword.operator.bitwise.nebula'));
+  assert.ok(scopesAt('a != b', '!=').includes('keyword.operator.comparison.nebula'));
+  assert.ok(scopesAt('a & b', '&').includes('keyword.operator.pointer.nebula') || scopesAt('a & b', '&').includes('keyword.operator.bitwise.nebula'));
+  assert.ok(scopesAt('funcao f() -> i32: {', '->').includes('keyword.operator.arrow.nebula'));
+  assert.ok(scopesAt('variavel x: i32 = 1;', ';').includes('punctuation.terminator.statement.nebula'));
 });
 
-test('comentários oficiais, strings e números são reconhecidos', () => {
+test('comentários, strings, escapes e números são reconhecidos', () => {
   assert.ok(scopesAt('// comentario', 'comentario').includes('comment.line.double-slash.nebula'));
   assert.ok(scopesAt('/* comentario */', 'comentario').includes('comment.block.nebula'));
   assert.ok(scopesAt('"texto"', 'texto').includes('string.quoted.double.nebula'));

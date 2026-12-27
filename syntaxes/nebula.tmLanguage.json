@@ -14,13 +14,10 @@
       "include": "#constants"
     },
     {
-      "include": "#attributes"
-    },
-    {
       "include": "#declarations"
     },
     {
-      "include": "#control"
+      "include": "#keywords"
     },
     {
       "include": "#modifiers"
@@ -73,7 +70,7 @@
           "patterns": [
             {
               "name": "constant.character.escape.nebula",
-              "match": "\\\\(?:[\\\\'\\\"nrt0]|u\\{[0-9A-Fa-f]+\\})"
+              "match": "\\\\(?:[\\\\\\\\'\\\"nrt0]|u\\{[0-9A-Fa-f]+\\})"
             }
           ]
         },
@@ -84,7 +81,7 @@
           "patterns": [
             {
               "name": "constant.character.escape.nebula",
-              "match": "\\\\(?:[\\\\'\\\"nrt0]|u\\{[0-9A-Fa-f]+\\})"
+              "match": "\\\\(?:[\\\\\\\\'\\\"nrt0]|u\\{[0-9A-Fa-f]+\\})"
             }
           ]
         }
@@ -114,19 +111,11 @@
       "patterns": [
         {
           "name": "constant.language.boolean.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:sim|verdadeiro|falso|nulo)(?![\\p{XID_Continue}_])"
+          "match": "(?<![\\p{XID_Continue}_])(?:verdadeiro|falso)(?![\\p{XID_Continue}_])"
         },
         {
           "name": "constant.language.null.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:nulo)(?![\\p{XID_Continue}_])"
-        }
-      ]
-    },
-    "attributes": {
-      "patterns": [
-        {
-          "name": "entity.name.attribute.nebula",
-          "match": "@[\\p{XID_Start}_][\\p{XID_Continue}_]*"
+          "match": "(?<![\\p{XID_Continue}_])nulo(?![\\p{XID_Continue}_])"
         }
       ]
     },
@@ -134,7 +123,7 @@
       "patterns": [
         {
           "name": "meta.declaration.variable.nebula",
-          "match": "((?<![\\p{XID_Continue}_])(?:constante|variavel|definir|mutavel|mutável)(?![\\p{XID_Continue}_]))\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
+          "match": "((?<![\\p{XID_Continue}_])(?:variavel|var|constante|const)(?![\\p{XID_Continue}_]))\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
           "captures": {
             "1": {
               "name": "storage.type.variable.nebula"
@@ -146,7 +135,7 @@
         },
         {
           "name": "meta.declaration.function.nebula",
-          "match": "(?:(?:async|publico|privado|protegido|estatico|exportar|externa)\\s+)*(funcao)\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
+          "match": "(?:(?:publico|pub|privado|privado|priv|global|sem_runtime)\\s+)*(funcao)\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
           "captures": {
             "1": {
               "name": "storage.type.function.nebula"
@@ -158,7 +147,7 @@
         },
         {
           "name": "meta.declaration.class.nebula",
-          "match": "(classe)\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
+          "match": "(?<![\\p{XID_Continue}_])(classe)\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
           "captures": {
             "1": {
               "name": "storage.type.class.nebula"
@@ -170,7 +159,7 @@
         },
         {
           "name": "meta.declaration.structure.nebula",
-          "match": "(estrutura)\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)\\s*:",
+          "match": "(?<![\\p{XID_Continue}_])(estrutura)\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
           "captures": {
             "1": {
               "name": "storage.type.structure.nebula"
@@ -181,8 +170,20 @@
           }
         },
         {
+          "name": "meta.declaration.interface.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(interface)\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.interface.nebula"
+            },
+            "2": {
+              "name": "entity.name.type.interface.nebula"
+            }
+          }
+        },
+        {
           "name": "meta.declaration.enum.nebula",
-          "match": "(enumeracao)\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)\\s*:",
+          "match": "(?<![\\p{XID_Continue}_])((?:sinonimo|sin))\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
           "captures": {
             "1": {
               "name": "storage.type.enum.nebula"
@@ -191,26 +192,54 @@
               "name": "entity.name.type.enum.nebula"
             }
           }
+        },
+        {
+          "name": "meta.declaration.module.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(modulo)\\s+([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.module.nebula"
+            },
+            "2": {
+              "name": "entity.name.namespace.nebula"
+            }
+          }
         }
       ]
     },
-    "control": {
+    "keywords": {
       "patterns": [
         {
           "name": "keyword.control.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:instanciaDe|construtor|privilegio|verifique|constante|protegido|enquanto|prossiga|identico|variavel|estatico|montagem|exportar|escolha|retorne|devolver|incluir|biblioteca|modulo|aguarda|externa|privado|publico|definir|critico|padrao|passar|funcao|lambda|classe|sempre|lancar|global|apagar|dentro|tipoDe|seguro|se|sendo|senao|ceder|tente|async|herda|obter|vazio|caso|cada|para|pulso|pare|parar|encerrar|seguir|como|erro|isto|novo|fora|com|nao|de|em|ou|e|tipo|alterar|mutavel|mutável|quando|durante|repetir|avaliar)(?![\\p{XID_Continue}_])"
+          "match": "(?<![\\p{XID_Continue}_])(?:se|senao|enquanto|para|em|parar|pare|continuar|continue|continua|prossiga|combinar|caso|padrao|retornar|retorne|volte|voltar|tentar|capturar|lancar)(?![\\p{XID_Continue}_])"
         },
         {
           "name": "keyword.operator.word.logical.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:identico|dentro|fora|nao|ou|e)(?![\\p{XID_Continue}_])"
+          "match": "(?<![\\p{XID_Continue}_])(?:e|ou|nao)(?![\\p{XID_Continue}_])"
+        },
+        {
+          "name": "keyword.other.declaration.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(?:modulo|importar|estrutura|interface|implementar|novo|proprio|sinonimo|sin|funcao|uniao|apelido_tipo|bit|byte|volatil|interrupcao|sem_runtime|bloco_baixo_nivel|lista)(?![\\p{XID_Continue}_])"
+        },
+        {
+          "name": "keyword.other.io.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(?:exibir|mostrar|escrever|emitir|saida|leitura|escrita|argumentos_cli)(?![\\p{XID_Continue}_])"
         }
       ]
     },
     "modifiers": {
       "patterns": [
         {
-          "name": "storage.modifier.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:protegido|estatico|publico|privado|externa|global|async|exportar)(?![\\p{XID_Continue}_])"
+          "name": "storage.modifier.visibility.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(?:publico|pub|privado|priv)(?![\\p{XID_Continue}_])"
+        },
+        {
+          "name": "storage.modifier.storage.nebula",
+          "match": "(?<![\\p{XID_Continue}_])global(?![\\p{XID_Continue}_])"
+        },
+        {
+          "name": "storage.modifier.low-level.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(?:sem_runtime|bloco_baixo_nivel|volatil|interrupcao)(?![\\p{XID_Continue}_])"
         }
       ]
     },
@@ -218,11 +247,11 @@
       "patterns": [
         {
           "name": "support.function.builtin.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:visualizarMemoria|escreverLinhas|diretorioAtual|listarArquivos|criarDiretorio|removerArquivo|alinhamentoDe|vetorOctetos|conImutavel|arredondar|enderecoDe|identidade|substituir|dicionario|lerLinhas|tamanhoDe|maiusculo|minusculo|localizar|lerTexto|lerLinha|escrever|potencia|inverter|enumerar|executar|complexo|conjunto|truncar|tamanho|ordenar|agrupar|filtrar|reduzir|dividir|inteiro|decimal|octetos|exibir|fechar|divres|minimo|maximo|mapear|juntar|contar|existe|logico|tipoDe|abrir|somar|faixa|texto|lista|tupla|raiz|piso|teto|ler|abs)(?![\\p{XID_Continue}_])(?=\\s*\\()"
+          "match": "(?<![\\p{XID_Continue}_])(?:exibir|mostrar|escrever|argumentos_cli|alocar|realocar|liberar|tamanho_de|alinhar|emprestar|emprestar_mutavel|mover|clonar|destrutor|propagar|converter_erro)(?![\\p{XID_Continue}_])(?=\\s*\\()"
         },
         {
           "name": "support.module.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:interrupcao|hardware|ponteiro|memoria|energia|porta|cache|tempo|bits|simd|cpu|dma)(?![\\p{XID_Continue}_])(?=\\s*\\.)"
+          "match": "(?<![\\p{XID_Continue}_])(?:memoria|ponteiro|bits|cpu|hardware|interrupcao)(?![\\p{XID_Continue}_])(?=\\s*\\.)"
         }
       ]
     },
@@ -230,11 +259,15 @@
       "patterns": [
         {
           "name": "storage.type.primitive.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:inteiro_u128|inteiro_u64|inteiro_u32|inteiro_u16|inteiro_u8|inteiro128|inteiro64|inteiro32|inteiro16|inteiro8|decimal64|decimal32|enderecoFisico|deslocamento|caractere|complexo|endereco|inteiro|decimal|logico|texto|vazio|tamanho|byte|u128|u64|u32|u16|u8|i128|i64|i32|i16|i8|f64|f32)(?![\\p{XID_Continue}_])"
+          "match": "(?<![\\p{XID_Continue}_])(?:inteiro_i(?:8|16|32|64)|inteiro_u(?:8|16|32|64)|i(?:8|16|32|64)|u(?:8|16|32|64)|d(?:32|64)|booleano|caractere|car|texto|vazio|nulo|ponteiro)(?![\\p{XID_Continue}_])"
         },
         {
-          "name": "support.type.container.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:Resultado|Opcional|Intervalo|Matriz|Vetor|ponteiroBruto|conImutavel|dicionario|conjunto|ponteiro|lista|tupla|vetor|bloco)(?![\\p{XID_Continue}_])"
+          "name": "storage.type.collection.nebula",
+          "match": "(?<![\\p{XID_Continue}_])lista_[\\p{XID_Start}_][\\p{XID_Continue}_]*(?![\\p{XID_Continue}_])"
+        },
+        {
+          "name": "support.type.generic.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(?:resultado|opcional)(?![\\p{XID_Continue}_])"
         }
       ]
     },
@@ -280,7 +313,7 @@
       "patterns": [
         {
           "name": "meta.member-access.nebula",
-          "match": "(?:\\.|::)\\s*([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
+          "match": "\\.\\s*([\\p{XID_Start}_][\\p{XID_Continue}_]*)",
           "captures": {
             "1": {
               "name": "variable.other.member.nebula"
@@ -300,41 +333,41 @@
     "operators": {
       "patterns": [
         {
-          "name": "keyword.operator.lambda.nebula",
-          "match": "->"
-        },
-        {
-          "name": "keyword.operator.access.nebula",
-          "match": "::|\\?\\.|\\."
-        },
-        {
-          "name": "keyword.operator.range.nebula",
-          "match": "\\.\\."
+          "name": "keyword.operator.pointer.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(?:&|\\*)(?![=])"
         },
         {
           "name": "keyword.operator.assignment.nebula",
-          "match": "(?:\\*\\*=|//=|\\?\\?=|\\+=|-=|\\*=|/=|%=|=|\\+\\+|--)"
+          "match": "(?:\\+=|-=|\\*=|/=|%=|=)"
         },
         {
           "name": "keyword.operator.comparison.nebula",
-          "match": "!==|===|==|!=|<=|>=|<|>|iguais"
-        },
-        {
-          "name": "keyword.operator.logical.nebula",
-          "match": "&&|\\|\\||!|\\?\\?|\\?"
+          "match": "==|!=|<=|>=|<|>"
         },
         {
           "name": "keyword.operator.bitwise.nebula",
-          "match": ">>>|<<|>>|[&|^~]"
+          "match": "<<|>>|[&|^~]"
+        },
+        {
+          "name": "keyword.operator.logical.nebula",
+          "match": "&&|\\|\\||!"
         },
         {
           "name": "keyword.operator.arithmetic.nebula",
-          "match": "\\*\\*|//|[+*/%-]"
+          "match": "[+*/%\\-]"
+        },
+        {
+          "name": "keyword.operator.arrow.nebula",
+          "match": "->"
         }
       ]
     },
     "punctuation": {
       "patterns": [
+        {
+          "name": "punctuation.terminator.statement.nebula",
+          "match": ";"
+        },
         {
           "name": "punctuation.separator.comma.nebula",
           "match": ","
@@ -342,6 +375,10 @@
         {
           "name": "punctuation.separator.colon.nebula",
           "match": ":"
+        },
+        {
+          "name": "punctuation.accessor.nebula",
+          "match": "\\."
         },
         {
           "name": "punctuation.section.group.begin.nebula",
