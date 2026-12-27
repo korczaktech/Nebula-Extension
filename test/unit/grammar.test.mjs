@@ -15,7 +15,7 @@ function collectPatterns(value, result = []) {
 
 test('a gramática registra as categorias da linguagem Nebula', () => {
   assert.equal(grammar.scopeName, 'source.nebula');
-  for (const section of ['comments','strings','numbers','constants','declarations','keywords','modifiers','builtins','types','typeAnnotations','functionCalls','namedArguments','operators','punctuation','identifiers']) {
+  for (const section of ['comments','strings','numbers','constants','declarations','control','modifiers','builtins','types','typeAnnotations','functionCalls','namedArguments','operators','punctuation','identifiers']) {
     assert.ok(grammar.repository[section], `Seção ausente: ${section}`);
   }
 });

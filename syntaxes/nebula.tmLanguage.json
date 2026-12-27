@@ -17,10 +17,10 @@
       "include": "#declarations"
     },
     {
-      "include": "#keywords"
+      "include": "#modifiers"
     },
     {
-      "include": "#modifiers"
+      "include": "#builtins"
     },
     {
       "include": "#builtins"
@@ -207,26 +207,6 @@
         }
       ]
     },
-    "keywords": {
-      "patterns": [
-        {
-          "name": "keyword.control.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:se|senao|enquanto|para|em|parar|pare|continuar|continue|continua|prossiga|combinar|caso|padrao|retornar|retorne|volte|voltar|tentar|capturar|lancar)(?![\\p{XID_Continue}_])"
-        },
-        {
-          "name": "keyword.operator.word.logical.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:e|ou|nao)(?![\\p{XID_Continue}_])"
-        },
-        {
-          "name": "keyword.other.declaration.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:modulo|importar|estrutura|interface|implementar|novo|proprio|sinonimo|sin|funcao|uniao|apelido_tipo|bit|byte|volatil|interrupcao|sem_runtime|bloco_baixo_nivel|lista)(?![\\p{XID_Continue}_])"
-        },
-        {
-          "name": "keyword.other.io.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:exibir|mostrar|escrever|emitir|saida|leitura|escrita|argumentos_cli)(?![\\p{XID_Continue}_])"
-        }
-      ]
-    },
     "modifiers": {
       "patterns": [
         {
@@ -259,7 +239,7 @@
       "patterns": [
         {
           "name": "storage.type.primitive.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:inteiro_i(?:8|16|32|64)|inteiro_u(?:8|16|32|64)|i(?:8|16|32|64)|u(?:8|16|32|64)|d(?:32|64)|booleano|caractere|car|texto|vazio|nulo|ponteiro)(?![\\p{XID_Continue}_])"
+          "match": "(?<![\\p{XID_Continue}_])(?:inteiro_i8|inteiro_i16|inteiro_i32|inteiro_i64|inteiro_u8|inteiro_u16|inteiro_u32|inteiro_u64|i8|i16|i32|i64|u8|u16|u32|u64|d32|d64|booleano|caractere|car|texto|vazio|nulo|ponteiro)(?![\\p{XID_Continue}_])"
         },
         {
           "name": "storage.type.collection.nebula",
@@ -333,20 +313,24 @@
     "operators": {
       "patterns": [
         {
-          "name": "keyword.operator.pointer.nebula",
-          "match": "(?<![\\p{XID_Continue}_])(?:&|\\*)(?![=])"
+          "name": "keyword.operator.arrow.nebula",
+          "match": "->"
         },
         {
           "name": "keyword.operator.assignment.nebula",
           "match": "(?:\\+=|-=|\\*=|/=|%=|=)"
         },
         {
+          "name": "keyword.operator.bitwise.nebula",
+          "match": "<<|>>|[&|^~]"
+        },
+        {
           "name": "keyword.operator.comparison.nebula",
           "match": "==|!=|<=|>=|<|>"
         },
         {
-          "name": "keyword.operator.bitwise.nebula",
-          "match": "<<|>>|[&|^~]"
+          "name": "keyword.operator.pointer.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(?:&|\\*)(?![=])"
         },
         {
           "name": "keyword.operator.logical.nebula",
@@ -355,10 +339,6 @@
         {
           "name": "keyword.operator.arithmetic.nebula",
           "match": "[+*/%\\-]"
-        },
-        {
-          "name": "keyword.operator.arrow.nebula",
-          "match": "->"
         }
       ]
     },
@@ -395,6 +375,26 @@
         {
           "name": "variable.other.nebula",
           "match": "[\\p{XID_Start}_][\\p{XID_Continue}_]*"
+        }
+      ]
+    },
+    "control": {
+      "patterns": [
+        {
+          "name": "keyword.control.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(?:se|senao|enquanto|para|em|parar|pare|continuar|continue|continua|prossiga|combinar|caso|padrao|retornar|retorne|volte|voltar|tentar|capturar|lancar)(?![\\p{XID_Continue}_])"
+        },
+        {
+          "name": "keyword.operator.word.logical.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(?:e|ou|nao)(?![\\p{XID_Continue}_])"
+        },
+        {
+          "name": "keyword.other.declaration.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(?:modulo|importar|estrutura|interface|implementar|novo|proprio|sinonimo|sin|funcao|uniao|apelido_tipo|bit|byte|volatil|interrupcao|sem_runtime|bloco_baixo_nivel|lista)(?![\\p{XID_Continue}_])"
+        },
+        {
+          "name": "keyword.other.io.nebula",
+          "match": "(?<![\\p{XID_Continue}_])(?:exibir|mostrar|escrever|emitir|saida|leitura|escrita|argumentos_cli)(?![\\p{XID_Continue}_])"
         }
       ]
     }
