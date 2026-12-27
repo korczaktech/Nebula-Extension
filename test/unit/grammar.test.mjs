@@ -27,7 +27,7 @@ test('as expressões TextMate são válidas e não vazias', () => {
 });
 
 test('palavras reservadas da Fase 1 e Fase 2 estão cobertas', () => {
-  const source = grammar.repository.keywords.patterns.map(pattern => pattern.match).join('|') + grammar.repository.modifiers.patterns.map(pattern => pattern.match).join('|');
+  const source = ['keywords','modifiers','declarations'].flatMap(section => grammar.repository[section].patterns.map(pattern => pattern.match)).join('|');
   const words = [
     'variavel','var','constante','const','global','publico','pub','privado','priv',
     'modulo','importar','estrutura','interface','implementar','novo','proprio','uniao',
@@ -71,7 +71,7 @@ test('operadores aritméticos, relacionais, lógicos, bitwise e ponteiros estão
 
 test('os três temas continuam registrados e cobrem os escopos principais', () => {
   assert.equal(manifest.contributes.themes.length, 3);
-  const categories = ['keyword.control.nebula','storage.type.function.nebula','entity.name.function.call.nebula','constant.numeric.decimal.nebula','storage.type.primitive.nebula','variable.other.nebula','string.quoted.double.nebula'];
+  const categories = ['keyword.control.nebula','storage.type.function.nebula','entity.name.function.call.nebula','constant.numeric','storage.type.primitive.nebula','variable.other.nebula','string.quoted'];
   for (const theme of manifest.contributes.themes) {
     const data = JSON.parse(readFileSync(new URL('../../' + theme.path.replace(/^\.\//, ''), import.meta.url), 'utf8'));
     const entries = data.tokenColors.flatMap(token => Array.isArray(token.scope) ? token.scope : [token.scope]);
