@@ -43,8 +43,8 @@ test('ícones associados à linguagem existem', async () => {
 });
 
 
-test('publisher do VS Code permanece separado do publisher Open VSX', async () => {
+test('publisher do VS Code é o único destino de distribuição', async () => {
   const manifest = await readJson('package.json');
   assert.equal(manifest.publisher, 'KorczakTechnologiesBR');
-  assert.equal(manifest.scripts['package:openvsx'], 'node scripts/package-openvsx.mjs');
+  assert.ok(!('package:openvsx' in manifest.scripts));
 });
