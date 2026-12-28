@@ -2,6 +2,11 @@ name: Publish NML Extension
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'NML/**'
+      - '.github/workflows/nml.yml'
 
 permissions:
   contents: read
