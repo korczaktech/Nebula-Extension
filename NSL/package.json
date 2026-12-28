@@ -1,5 +1,5 @@
 {
-  "name": "nsl-language",
+  "name": "nebula-stylish-language",
   "displayName": "Nebula Stylish Language",
   "description": "Suporte oficial à linguagem NSL (.nsl).",
   "version": "0.1.0",
@@ -22,7 +22,7 @@
   ],
   "keywords": [
     "nsl",
-    "nsl",
+    "nebula-stylish-language",
     "korczak-technologies"
   ],
   "activationEvents": [
@@ -90,7 +90,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "vscode:prepublish": "node --check src/extension.js",
-    "package:ci": "vsce package --out nsl-language.vsix"
+    "package:ci": "vsce package --out Nebula-stylish-language.vsix"
   },
   "devDependencies": {
     "@vscode/vsce": "^4.0.2"
