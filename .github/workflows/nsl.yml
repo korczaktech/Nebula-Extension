@@ -40,5 +40,5 @@ jobs:
         working-directory: NSL
 
       - name: Publish to Open VSX
-        run: npx ovsx publish --trusted-publishing
+        run: npx --yes ovsx publish --trusted-publishing
         working-directory: NSL
