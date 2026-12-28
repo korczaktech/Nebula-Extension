@@ -1,0 +1,81 @@
+{
+  "Manifesto NSL": {
+    "prefix": "nsl",
+    "body": [
+      "nsl programa-base(${1:projeto}): {",
+      "    arquivo: \"${2:interface.nml}\";",
+      "    visual(${3:tema}): \"${4:tema.nsl}\";",
+      "    versao: \"1.0.0\";",
+      "};"
+    ]
+  },
+  "Documento visual": {
+    "prefix": "visual",
+    "body": [
+      "visual(${1:tema}): {",
+      "    $0",
+      "};"
+    ]
+  },
+  "Tema": {
+    "prefix": "tema",
+    "body": [
+      "tema(${1:claro}): {",
+      "    fundo_app: \"#${2:FFFFFF}\";",
+      "    fundo_cartao: \"#${3:F5F5F5}\";",
+      "    texto_principal: \"#${4:202020}\";",
+      "};"
+    ]
+  },
+  "Estilo": {
+    "prefix": "estilo",
+    "body": [
+      "estilo(${1:botao_primario}): {",
+      "    fundo: \"#${2:3157D5}\";",
+      "    cor_texto: \"#${3:FFFFFF}\";",
+      "    raio: ${4:8}dp;",
+      "    $0",
+      "};"
+    ]
+  },
+  "Regra": {
+    "prefix": "regra",
+    "body": [
+      "regra(${1:cartoes}): {",
+      "    $0",
+      "};"
+    ]
+  },
+  "Animação": {
+    "prefix": "animacao",
+    "body": [
+      "animacao(${1:entrada}): {",
+      "    duracao: ${2:250}ms;",
+      "    atraso: ${3:0}ms;",
+      "    repeticoes: ${4:1};",
+      "    curva: ${5:suave};",
+      "};"
+    ]
+  },
+  "Transição": {
+    "prefix": "transicao",
+    "body": [
+      "transicao(${1:interacao}): {",
+      "    propriedades: [${2:opacidade, escala}];",
+      "    duracao: ${3:180}ms;",
+      "};"
+    ]
+  },
+  "Importação": {
+    "prefix": "importar",
+    "body": [
+      "importar(\"${1:base.nsl}\");"
+    ]
+  },
+  "Exportação": {
+    "prefix": "exportar",
+    "body": [
+      "exportar(@${1:estilo.nome});"
+    ]
+  }
+}

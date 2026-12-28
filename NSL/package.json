@@ -1,0 +1,98 @@
+{
+  "name": "nsl-language",
+  "displayName": "Nebula Stylish Language",
+  "description": "Suporte oficial à linguagem NSL (.nsl).",
+  "version": "0.1.0",
+  "publisher": "KorczakTechnologiesBR",
+  "author": "Korczak Technologies",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/korczaktech/Nebula-Extension/tree/main/NSL",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/korczaktech/Nebula-Extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/korczaktech/Nebula-Extension/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "nsl",
+    "nsl",
+    "korczak-technologies"
+  ],
+  "activationEvents": [
+    "onLanguage:nsl"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "nsl",
+        "aliases": [
+          "NSL",
+          "nsl"
+        ],
+        "extensions": [
+          ".nsl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "nsl",
+        "scopeName": "source.nsl",
+        "path": "./syntaxes/nsl.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "nsl",
+        "path": "./snippets/nsl.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "nsl.validate",
+        "title": "NSL: Validar documento"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "nsl.validate",
+          "when": "resourceLangId == nsl",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configurationDefaults": {
+      "[nsl]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "editor.bracketPairColorization.enabled": true,
+        "editor.guides.bracketPairs": true,
+        "editor.autoClosingBrackets": "languageDefined",
+        "editor.autoClosingQuotes": "languageDefined",
+        "editor.quickSuggestions": {
+          "other": true,
+          "comments": false,
+          "strings": false
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "vscode:prepublish": "node --check src/extension.js",
+    "package:ci": "vsce package --out nsl-language.vsix"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.0.2"
+  }
+}

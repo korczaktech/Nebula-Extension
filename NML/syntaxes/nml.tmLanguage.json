@@ -1,0 +1,103 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "NML",
+  "scopeName": "source.nml",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#references"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#properties"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "references": {
+      "name": "variable.other.reference",
+      "match": "@[\\p{L}_][\\p{L}\\p{N}_-]*(?:\\.[\\p{L}_][\\p{L}\\p{N}_-]*)*"
+    },
+    "numbers": {
+      "name": "constant.numeric",
+      "match": "-?\\b\\d+(?:\\.\\d+)?(?:dp|px|fr|ms|s|deg|%)?\\b"
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "entity.name.function",
+          "match": "\\b(?:janela|painel|cartao|coluna|linha|texto|botao|campo|imagem|separador|formulario|lista|item|tabela|audio|fonte|estado|signal|estilo|componente|instancia|parametro|importar|se|senao|para)(?=\\s*\\()"
+        },
+        {
+          "name": "entity.name.type",
+          "match": "\\b(?:programa-base|visual|objeto|texto|numero|booleano|dimensao|tempo|lista|referencia|enum|gradiente)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "name": "keyword.control",
+      "match": "\\b(?:nml|arquivo|arq|versao|vers|unico|multiplo|todas|verdadeiro|falso|nulo|estado|signal|se|senao|para|componente|parametro|instancia|importar|como|biblioteca|estilo|ao_clicar|ao_alterar|ao_receber_foco|ao_perder_foco)\\b"
+    },
+    "properties": {
+      "name": "variable.other.property",
+      "match": "\\b(?:titulo|largura|altura|largura_minima|largura_maxima|altura_minima|altura_maxima|visivel|habilitado|rotulo|texto|fundo|cor_texto|cor_borda|raio|opacidade|fonte_tamanho|familia_fonte|peso_fonte|alinhamento|distribuicao|direcao|espacamento|margem|preenchimento|origem|descricao|estilo|alvo|inicial|ao_clicar|ao_alterar|ao_receber_foco|ao_perder_foco|arquivo|versao|como|biblioteca|parametros|componente|tipo|automatico|minimo|maximo)(?=\\s*:)"
+    },
+    "constants": {
+      "name": "constant.language",
+      "match": "\\b(?:verdadeiro|falso|nulo|automatico|minimo|maximo|preencher)\\b"
+    },
+    "operators": {
+      "name": "keyword.operator",
+      "match": "(?:==|!=|<=|>=|=|\\+|-|\\*|/|%|<|>)"
+    },
+    "punctuation": {
+      "name": "punctuation.separator",
+      "match": "[{}\\[\\]();:,.]"
+    }
+  }
+}

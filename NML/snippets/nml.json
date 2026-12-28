@@ -1,0 +1,127 @@
+{
+  "Documento NML": {
+    "prefix": "nml",
+    "body": [
+      "nml raiz(aplicacao): {",
+      "    janela(principal): {",
+      "        titulo: \"${1:Minha aplicação}\";",
+      "        largura: ${2:800}dp;",
+      "        altura: ${3:600}dp;",
+      "        $0",
+      "    };",
+      "};"
+    ]
+  },
+  "Janela": {
+    "prefix": "janela",
+    "body": [
+      "janela(${1:principal}): {",
+      "    titulo: \"${2:Janela}\";",
+      "    largura: ${3:800}dp;",
+      "    altura: ${4:600}dp;",
+      "    $0",
+      "};"
+    ]
+  },
+  "Painel": {
+    "prefix": "painel",
+    "body": [
+      "painel(${1:principal}): {",
+      "    $0",
+      "};"
+    ]
+  },
+  "Coluna": {
+    "prefix": "coluna",
+    "body": [
+      "coluna(${1:conteudo}): {",
+      "    espacamento: ${2:8}dp;",
+      "    $0",
+      "};"
+    ]
+  },
+  "Linha": {
+    "prefix": "linha",
+    "body": [
+      "linha(${1:acoes}): {",
+      "    espacamento: ${2:8}dp;",
+      "    $0",
+      "};"
+    ]
+  },
+  "Texto": {
+    "prefix": "texto",
+    "body": [
+      "texto(${1:mensagem}): \"${2:Texto}\";"
+    ]
+  },
+  "Botão": {
+    "prefix": "botao",
+    "body": [
+      "botao(${1:confirmar}): {",
+      "    rotulo: \"${2:Confirmar}\";",
+      "    ao_clicar: { ${3:acao()} };",
+      "};"
+    ]
+  },
+  "Campo": {
+    "prefix": "campo",
+    "body": [
+      "campo(${1:nome}): {",
+      "    ao_alterar: { ${2:atualizar(valor)} };",
+      "};"
+    ]
+  },
+  "Estado": {
+    "prefix": "estado",
+    "body": [
+      "estado(${1:contador}): {",
+      "    inicial: ${2:0};",
+      "};"
+    ]
+  },
+  "Signal": {
+    "prefix": "signal",
+    "body": [
+      "signal(${1:valor}): {",
+      "    inicial: ${2:0};",
+      "};"
+    ]
+  },
+  "Condicional": {
+    "prefix": "se",
+    "body": [
+      "se(${1:condicao}): {",
+      "    $0",
+      "};",
+      "senao: {",
+      "    ",
+      "};"
+    ]
+  },
+  "Repetição": {
+    "prefix": "para",
+    "body": [
+      "para(${1:item} em ${2:itens}): {",
+      "    $0",
+      "};"
+    ]
+  },
+  "Componente": {
+    "prefix": "componente",
+    "body": [
+      "componente(${1:cartao}): {",
+      "    parametro(${2:titulo}): { tipo: texto; };",
+      "    $0",
+      "};"
+    ]
+  },
+  "Importação": {
+    "prefix": "importar",
+    "body": [
+      "importar(${1:modulo}): {",
+      "    arquivo: \"${2:modulo.nml}\";",
+      "};"
+    ]
+  }
+}

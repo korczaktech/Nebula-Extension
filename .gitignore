@@ -1,14 +1,4 @@
 node_modules/
 out/
 *.vsix
-.vscode-test/
-coverage/
 .DS_Store
-Thumbs.db
-*.log
-.env
-.env.*
-!.env.example
-
-.nebula-source/
-bin/

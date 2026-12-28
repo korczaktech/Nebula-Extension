@@ -1,0 +1,98 @@
+{
+  "name": "nml-language",
+  "displayName": "Nebula Markup Language",
+  "description": "Suporte oficial à linguagem NML (.nml).",
+  "version": "0.1.0",
+  "publisher": "KorczakTechnologiesBR",
+  "author": "Korczak Technologies",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/korczaktech/Nebula-Extension/tree/main/NML",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/korczaktech/Nebula-Extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/korczaktech/Nebula-Extension/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "nml",
+    "nml",
+    "korczak-technologies"
+  ],
+  "activationEvents": [
+    "onLanguage:nml"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "nml",
+        "aliases": [
+          "NML",
+          "nml"
+        ],
+        "extensions": [
+          ".nml"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "nml",
+        "scopeName": "source.nml",
+        "path": "./syntaxes/nml.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "nml",
+        "path": "./snippets/nml.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "nml.validate",
+        "title": "NML: Validar documento"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "nml.validate",
+          "when": "resourceLangId == nml",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configurationDefaults": {
+      "[nml]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "editor.bracketPairColorization.enabled": true,
+        "editor.guides.bracketPairs": true,
+        "editor.autoClosingBrackets": "languageDefined",
+        "editor.autoClosingQuotes": "languageDefined",
+        "editor.quickSuggestions": {
+          "other": true,
+          "comments": false,
+          "strings": false
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "vscode:prepublish": "node --check src/extension.js",
+    "package:ci": "vsce package --out nml-language.vsix"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.0.2"
+  }
+}

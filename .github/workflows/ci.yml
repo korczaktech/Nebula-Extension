@@ -1,46 +1,68 @@
-name: CI
-
+name: Extension CI
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
-  group: nebula-extension-ci-\${{ github.ref }}
+  group: extension-ci-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
-  validate:
+  nebula:
     runs-on: ubuntu-22.04
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+        working-directory: Nebula
+      - run: npm run check-types
+        working-directory: Nebula
+      - run: npm test
+        working-directory: Nebula
+      - run: npm run compile
+        working-directory: Nebula
+      - run: npm run package:ci
+        working-directory: Nebula
+      - uses: actions/upload-artifact@v4
         with:
-          node-version: 22
-      - name: Instalar dependências
-        run: npm install --no-audit --no-fund
-      - name: Verificar tipos
-        run: npm run check-types
-      - name: Testes unitários
-        run: npm test
-      - name: Compilar extensão
-        run: npm run compile
-      - name: Empacotar VSIX
-        run: npm run package:ci
-      - name: Empacotar VSIX para Open VSX
-        run: npm run package:openvsx
-      - name: Publicar artefatos
-        uses: actions/upload-artifact@v4
-        with:
-          name: nebula-extension-packages
-          path: |
-            nbx-language.vsix
-            nbx-language-openvsx.vsix
+          name: nebula-vscode-vsix
+          path: Nebula/*.vsix
           if-no-files-found: error
-          retention-days: 14
+  nml:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+        working-directory: NML
+      - run: npm test
+        working-directory: NML
+      - run: npm run package:ci
+        working-directory: NML
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nml-vscode-vsix
+          path: NML/*.vsix
+          if-no-files-found: error
+  nsl:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+        working-directory: NSL
+      - run: npm test
+        working-directory: NSL
+      - run: npm run package:ci
+        working-directory: NSL
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nsl-vscode-vsix
+          path: NSL/*.vsix
+          if-no-files-found: error
