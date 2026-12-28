@@ -38,3 +38,7 @@ jobs:
       - name: Publish to Visual Studio Marketplace
         run: npx @vscode/vsce publish --oidc
         working-directory: NML
+
+      - name: Publish to Open VSX
+        run: npx ovsx publish --trusted-publishing
+        working-directory: NML
