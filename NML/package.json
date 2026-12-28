@@ -40,7 +40,11 @@
         "extensions": [
           ".nml"
         ],
-        "configuration": "./language-configuration.json"
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/nml-file.svg",
+          "dark": "./icons/nml-file.svg"
+        }
       }
     ],
     "grammars": [
@@ -85,7 +89,14 @@
           "strings": false
         }
       }
-    }
+    },
+    "themes": [
+      {
+        "label": "NML — Oceano",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nml-dark-color-theme.json"
+      }
+    ]
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
