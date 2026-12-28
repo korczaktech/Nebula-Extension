@@ -80,8 +80,16 @@
       ]
     },
     "keywords": {
-      "name": "keyword.control",
-      "match": "\\b(?:nml|arquivo|arq|versao|vers|unico|multiplo|todas|verdadeiro|falso|nulo|estado|signal|se|senao|para|componente|parametro|instancia|importar|como|biblioteca|estilo|ao_clicar|ao_alterar|ao_receber_foco|ao_perder_foco)\\b"
+      "patterns": [
+        {
+          "name": "keyword.nml.unstyled",
+          "match": "\\\\b(?:raiz|conversao|site|destino)\\\\b"
+        },
+        {
+          "name": "keyword.control",
+          "match": "\\b(?:nml|arquivo|arq|versao|vers|unico|multiplo|todas|verdadeiro|falso|nulo|estado|signal|se|senao|para|componente|parametro|instancia|importar|como|biblioteca|estilo|ao_clicar|ao_alterar|ao_receber_foco|ao_perder_foco)\\b"
+        }
+      ]
     },
     "properties": {
       "name": "variable.other.property",
