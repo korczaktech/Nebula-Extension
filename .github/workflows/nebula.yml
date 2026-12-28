@@ -1,0 +1,48 @@
+name: Publish Nebula Extension
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-nebula
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    environment: marketplace
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+        working-directory: Nebula
+
+      - name: Check types
+        run: npm run check-types
+        working-directory: Nebula
+
+      - name: Run tests
+        run: npm test
+        working-directory: Nebula
+
+      - name: Compile
+        run: npm run compile
+        working-directory: Nebula
+
+      - name: Publish to Visual Studio Marketplace
+        run: npx @vscode/vsce publish --oidc
+        working-directory: Nebula
